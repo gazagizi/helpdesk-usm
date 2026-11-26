@@ -3,8 +3,19 @@
 <h1>Daftar tiket</h1>
 <form method="get" action="{{ route('tickets.index') }}">
   <label>Cari judul <input name="q" value="{{ $q }}" maxlength="120"></label>
-  <button>Cari</button>
+  <label>Kategori
+    <select name="category_id">
+      <option value="">Semua kategori</option>
+      @foreach($categories as $category)
+      <option value="{{ $category->id }}" @selected($selectedCategory?->id === $category->id)>
+        {{ $category->name }}
+      </option>
+      @endforeach
+    </select>
+  </label>
+  <button>Terapkan</button>
 </form>
+<p>Kategori terpilih: {{ $selectedCategory?->name ?? 'Semua kategori' }}</p>
 <table>
 <thead><tr><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th></tr></thead>
 <tbody>
