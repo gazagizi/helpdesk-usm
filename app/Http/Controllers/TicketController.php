@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use App\Models\Ticket;
+use App\Models\User;
 use Illuminate\Http\Request;
 
 class TicketController extends Controller
@@ -34,6 +35,34 @@ class TicketController extends Controller
         $selectedCategory = $categoryId ? $categories->firstWhere('id', $categoryId) : null;
 
         return view('tickets.index', compact('tickets', 'q', 'categories', 'selectedCategory'));
+    }
+
+    public function create()
+    {
+        $ticket = new Ticket(['priority' => 'medium', 'status' => 'open']);
+        $categories = Category::orderBy('name')->get();
+
+        return view('tickets.create', compact('ticket', 'categories'));
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate([
+            'category_id' => ['required', 'integer', 'exists:categories,id'],
+            'title' => ['required', 'string', 'min:5', 'max:120'],
+            'description' => ['required', 'string', 'min:10', 'max:2000'],
+            'priority' => ['required', 'in:low,medium,high'],
+        ]);
+
+        // Jembatan sementara sebelum login (pertemuan 6): pemilik ditetapkan ke Alya.
+        $data['user_id'] = User::where('email', 'alya@example.test')
+            ->firstOrFail()->id;
+        $data['status'] = 'open';
+
+        $ticket = Ticket::create($data);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Tiket berhasil dibuat.');
     }
 
     public function show(Ticket $ticket)
