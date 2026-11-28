@@ -52,6 +52,18 @@ class TicketController extends Controller
             'title' => ['required', 'string', 'min:5', 'max:120'],
             'description' => ['required', 'string', 'min:10', 'max:2000'],
             'priority' => ['required', 'in:low,medium,high'],
+        ], [
+            'title.required' => 'Judul tiket wajib diisi.',
+            'title.min' => 'Judul tiket minimal :min karakter.',
+            'title.max' => 'Judul tiket maksimal :max karakter.',
+            'category_id.required' => 'Kategori wajib dipilih.',
+            'category_id.integer' => 'Kategori yang dipilih tidak valid.',
+            'category_id.exists' => 'Kategori yang dipilih tidak ditemukan.',
+            'description.required' => 'Deskripsi masalah wajib diisi.',
+            'description.min' => 'Deskripsi minimal :min karakter agar masalah jelas.',
+            'description.max' => 'Deskripsi maksimal :max karakter.',
+            'priority.required' => 'Prioritas wajib dipilih.',
+            'priority.in' => 'Prioritas hanya boleh low, medium, atau high.',
         ]);
 
         // Jembatan sementara sebelum login (pertemuan 6): pemilik ditetapkan ke Alya.
