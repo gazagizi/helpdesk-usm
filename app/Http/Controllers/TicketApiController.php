@@ -37,8 +37,12 @@ class TicketApiController extends Controller
         $q = trim($f['q'] ?? '');
 
         $tickets = $request->user()->tickets()->with('category')
+            // Cari di judul ATAU deskripsi. orWhere dikelompokkan di dalam closure agar
+            // menjadi (title LIKE ? OR description LIKE ?) dan tidak melewati scope pemilik.
             ->when($q !== '', fn ($query) =>
-                $query->where('title', 'like', '%'.$q.'%'))
+                $query->where(fn ($sub) => $sub
+                    ->where('title', 'like', '%'.$q.'%')
+                    ->orWhere('description', 'like', '%'.$q.'%')))
             ->when($f['status'] ?? null, fn ($query, $s) => $query->where('status', $s))
             ->when($f['priority'] ?? null, fn ($query, $p) => $query->where('priority', $p))
             ->latest()
