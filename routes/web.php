@@ -17,6 +17,8 @@ Route::middleware('auth')->group(function () {
     Route::get('/profil-pelapor', [PelaporController::class, 'profil'])
         ->name('pelapor.profil');
 
+    Route::view('/mvp', 'mvp.index')->name('mvp.index');
+
     // Endpoint JSON berbasis session (bukan API token), memakai middleware web + auth.
     Route::prefix('api')->name('api.')->group(function () {
         Route::get('/tickets', [TicketApiController::class, 'index'])->name('tickets.index');

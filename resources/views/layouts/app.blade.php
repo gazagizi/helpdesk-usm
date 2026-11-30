@@ -19,6 +19,7 @@
 <body>
 <nav><a href="{{ route('tickets.index') }}">Daftar tiket</a>
 @auth
+<a href="{{ route('mvp.index') }}">Panel MVP</a>
 <span>Masuk sebagai {{ auth()->user()->name }}</span>
 <form method="post" action="{{ route('logout') }}" style="display:inline">
   @csrf <button>Keluar</button>
