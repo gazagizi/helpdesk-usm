@@ -10,6 +10,10 @@
     label{display:block;margin-top:12px} input,textarea,select{max-width:100%}
     table{width:100%;border-collapse:collapse} td,th{border:1px solid #ddd;padding:8px}
     .error{color:#a00} nav{margin-bottom:20px} button{margin:4px}
+    .badge{display:inline-block;padding:2px 10px;border-radius:12px;font-size:14px;font-weight:600}
+    .badge-open{background:#dbeafe;color:#1e3a8a}
+    .badge-in_progress{background:#fef3c7;color:#78350f}
+    .badge-resolved{background:#dcfce7;color:#14532d}
   </style>
 </head>
 <body>

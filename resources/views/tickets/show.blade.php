@@ -4,7 +4,7 @@
 <dl>
   <dt>Kategori</dt><dd>{{ $ticket->category->name }}</dd>
   <dt>Prioritas</dt><dd>{{ $ticket->priority }}</dd>
-  <dt>Status</dt><dd>{{ $ticket->status }}</dd>
+  <dt>Status</dt><dd>@include('tickets._status-badge')</dd>
 </dl>
 <p style="white-space:pre-wrap">{{ $ticket->description }}</p>
 <a href="{{ route('tickets.edit', $ticket) }}">Edit</a>

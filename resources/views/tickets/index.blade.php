@@ -17,6 +17,13 @@
   <button>Terapkan</button>
 </form>
 <p>Kategori terpilih: {{ $selectedCategory?->name ?? 'Semua kategori' }}</p>
+<h2>Ringkasan status</h2>
+<p>Dihitung dari seluruh hasil pencarian dan filter, bukan hanya baris di halaman ini.</p>
+<ul>
+  @foreach(\App\Models\Ticket::STATUS_LABELS as $status => $label)
+  <li><span class="badge badge-{{ $status }}">{{ $label }}</span> {{ $summary[$status] ?? 0 }} tiket</li>
+  @endforeach
+</ul>
 <table>
 <thead><tr><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th></tr></thead>
 <tbody>
@@ -24,7 +31,7 @@
 <tr>
   <td><a href="{{ route('tickets.show', $ticket) }}">{{ $ticket->title }}</a></td>
   <td>{{ $ticket->category->name }}</td>
-  <td>{{ $ticket->priority }}</td><td>{{ $ticket->status }}</td>
+  <td>{{ $ticket->priority }}</td><td>@include('tickets._status-badge')</td>
 </tr>
 @empty
 <tr><td colspan="4">Belum ada tiket yang sesuai.</td></tr>

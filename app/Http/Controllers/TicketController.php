@@ -22,19 +22,28 @@ class TicketController extends Controller
         $q = trim($filters['q'] ?? '');
         $categoryId = $filters['category_id'] ?? null;
 
-        $tickets = Ticket::with('category')
+        // Query dasar berisi filter yang sama untuk daftar dan ringkasan.
+        $filtered = Ticket::query()
             ->when($q !== '', fn ($query) =>
                 $query->where('title', 'like', '%'.$q.'%'))
             ->when($categoryId, fn ($query, $id) =>
-                $query->where('category_id', $id))
+                $query->where('category_id', $id));
+
+        $tickets = (clone $filtered)->with('category')
             ->latest()
             ->orderByDesc('id') // urutan cadangan: banyak tiket seed punya created_at yang sama
             ->paginate(5)->withQueryString();
 
+        // Ringkasan per status dari seluruh hasil filter (satu query GROUP BY), bukan halaman aktif saja.
+        $summary = (clone $filtered)
+            ->selectRaw('status, COUNT(*) as total')
+            ->groupBy('status')
+            ->pluck('total', 'status');
+
         $categories = Category::orderBy('name')->get();
         $selectedCategory = $categoryId ? $categories->firstWhere('id', $categoryId) : null;
 
-        return view('tickets.index', compact('tickets', 'q', 'categories', 'selectedCategory'));
+        return view('tickets.index', compact('tickets', 'q', 'categories', 'selectedCategory', 'summary'));
     }
 
     public function create()
