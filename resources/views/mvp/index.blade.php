@@ -10,6 +10,14 @@
       <option value="resolved">resolved</option>
     </select>
   </label>
+  <label>Prioritas pada halaman ini
+    <select class="priority">
+      <option value="">Semua</option>
+      <option value="low">low</option>
+      <option value="medium">medium</option>
+      <option value="high">high</option>
+    </select>
+  </label>
   <button class="reload">Muat ulang</button>
   <p class="message" role="status"></p>
   <ul class="items"></ul>

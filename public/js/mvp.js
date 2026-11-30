@@ -9,8 +9,14 @@ const TicketCollection = Backbone.Collection.extend({
 // ===== View (pasif): hanya meneruskan event dan menjalankan perintah render =====
 const TicketView = Backbone.View.extend({
   el: '#mvp',
-  events: {'change .status': 'statusChanged', 'click .reload': 'reload'},
+  events: {
+    'change .status': 'statusChanged',
+    'change .priority': 'priorityChanged',
+    'click .reload': 'reload'
+  },
   statusChanged() { this.trigger('filter', this.$('.status').val()); },
+  // View hanya meneruskan pilihan prioritas ke Presenter, tidak memfilter sendiri.
+  priorityChanged() { this.trigger('priority', this.$('.priority').val()); },
   reload() { this.trigger('reload'); },
   setMessage(text) { this.$('.message').text(text); },
   renderItems(rows) {
@@ -32,12 +38,16 @@ class TicketPresenter {
     this.view = view;
     this.repository = repository;
     this.status = '';
+    this.priority = '';
     view.on('filter', value => { this.status = value; this.render(); });
+    view.on('priority', value => { this.priority = value; this.render(); });
     view.on('reload', () => this.load());
   }
   render() {
+    // Filter status AND prioritas; nilai kosong berarti "Semua".
     const rows = this.model.toJSON().filter(row =>
-      !this.status || row.status === this.status);
+      (!this.status || row.status === this.status) &&
+      (!this.priority || row.priority === this.priority));
     this.view.renderItems(rows);
   }
   async load() {
