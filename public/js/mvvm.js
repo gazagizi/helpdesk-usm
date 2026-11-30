@@ -9,7 +9,7 @@ Vue.createApp({
     return {
       tickets: [], categories: window.helpdeskCategories,
       meta: {total: 0, current_page: 1, last_page: 1},
-      q: '', status: '', busy: false, message: '', errors: {},
+      q: '', status: '', priority: '', busy: false, message: '', errors: {},
       sessionExpired: false,
       form: {title: '', description: '', category_id: '', priority: 'medium'}
     };
@@ -17,9 +17,19 @@ Vue.createApp({
   computed: {
     visible() {
       const query = this.q.toLowerCase();
+      // Filter judul AND status AND prioritas pada data halaman yang sudah dimuat.
       return this.tickets.filter(t =>
         t.title.toLowerCase().includes(query) &&
-        (!this.status || t.status === this.status));
+        (!this.status || t.status === this.status) &&
+        (!this.priority || t.priority === this.priority));
+    },
+    // Jumlah tiket prioritas high pada data halaman yang dimuat (bukan seluruh database).
+    highCount() {
+      return this.tickets.filter(t => t.priority === 'high').length;
+    },
+    // Counter karakter judul untuk form, mengikuti batas maksimal 120 karakter.
+    titleCounter() {
+      return this.form.title.length + '/120';
     },
     canSave() {
       return this.form.title.length >= 5 && this.form.title.length <= 120 &&

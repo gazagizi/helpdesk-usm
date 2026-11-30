@@ -10,9 +10,16 @@
       <option>open</option><option>in_progress</option><option>resolved</option>
     </select>
   </label>
+  <label>Prioritas
+    <select v-model="priority">
+      <option value="">Semua</option>
+      <option>low</option><option>medium</option><option>high</option>
+    </select>
+  </label>
   <button @click="load" :disabled="busy">Muat ulang</button>
   <p>@{{ visible.length }} dari @{{ tickets.length }} tiket halaman ini;
      @{{ meta.total }} total milik Anda.</p>
+  <p>Prioritas high di halaman ini: @{{ highCount }} tiket</p>
   <ul>
     <li v-for="ticket in visible" :key="ticket.id">
       @{{ ticket.title }} | @{{ ticket.status }} | @{{ ticket.priority }}
@@ -21,7 +28,9 @@
   </ul>
   <h2>Buat tiket baru</h2>
   <form @submit.prevent="save">
-    <label>Judul <input v-model.trim="form.title" minlength="5" maxlength="120" required></label>
+    <label>Judul <input v-model.trim="form.title" minlength="5" maxlength="120" required>
+      <small>@{{ titleCounter }}</small>
+    </label>
     <label>Kategori
       <select v-model="form.category_id" required>
         <option value="">Pilih kategori</option>

@@ -1,0 +1,7 @@
+# Perbandingan MVP (Backbone) dan MVVM (Vue)
+
+Pada panel MVP dengan Backbone, yang memerintahkan render adalah Presenter. View hanya meneruskan event, misalnya saat dropdown status atau prioritas diganti. Presenter lalu menyimpan pilihan filter, membaca data dari collection, menyaringnya, dan memanggil view.renderItems() secara langsung. Kalau Presenter tidak memanggil render, tampilan tidak akan berubah walaupun datanya sudah berubah. Karena alurnya jelas seperti ini, Presenter bisa diuji dengan fake view tanpa DOM.
+
+Pada panel Vue, tidak ada bagian yang memanggil render secara manual. Input pencarian, status, dan prioritas terhubung ke state lewat v-model. Saat state berubah, computed visible dan highCount dihitung ulang, lalu Vue memperbarui DOM sendiri. Kodenya lebih ringkas karena cukup mengubah data, tetapi proses pembaruan tampilannya tidak terlihat langsung di kode karena diatur oleh reaktivitas Vue.
+
+Kedua panel punya batas yang sama, yaitu pencarian dan filter hanya bekerja pada data halaman pertama yang dimuat dari API, paling banyak 10 tiket. Contohnya, saat mencari kata gangguan di panel Vue hanya muncul 5 tiket, padahal API menemukan 6 karena satu tiket berada di halaman kedua. Hal yang sama terjadi di panel MVP saat memilih prioritas low. Supaya pencarian mencakup seluruh data, filter harus dikirim ke API sebagai parameter q, status, dan priority, bukan disaring di browser.
