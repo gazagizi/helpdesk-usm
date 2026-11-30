@@ -1,19 +1,18 @@
 # Matriks Uji Manual Akhir (Lampiran E.2)
 
-Akun uji: Alya Demo dan Bima Demo (data seeder, lokal). Kolom "Diuji pada" menunjukkan pertemuan saat skenario diuji di browser;
-skenario bertanda (*) diuji ulang setelah perubahan tampilan.
+Akun uji: Alya Demo dan Bima Demo (data seeder, lokal). Kolom "Diuji pada" menunjukkan pertemuan saat skenario diuji di browser.
 
 | ID | Skenario | Ekspektasi | Aktual / bukti | Diuji pada | Status |
 |---|---|---|---|---|---|
-| M01 | Tamu membuka /tickets | redirect login | diarahkan ke /login; /tickets/1 dan /profil-pelapor juga diarahkan | P6, P10 (*) | Lulus |
+| M01 | Tamu membuka /tickets | redirect login | diarahkan ke /login; /tickets/1 dan /profil-pelapor juga diarahkan | P6, P10 | Lulus |
 | M02 | Login password salah | pesan generik, tetap tamu | "Email atau password tidak sesuai.", email tetap terisi, password dikosongkan | P6 | Lulus |
-| M03 | Login benar lalu logout | session login berakhir | setelah Keluar, /tickets kembali diarahkan ke /login | P6, P10 (*) | Lulus |
+| M03 | Login benar lalu logout | session login berakhir | setelah Keluar, /tickets kembali diarahkan ke /login | P6, P10 | Lulus |
 | M04 | Create valid | satu record, pemilik dari session | form dengan user_id palsu (milik Bima) tetap tersimpan milik Alya (#19) | P4, P6 | Lulus |
 | M05 | Create judul pendek | gagal, tidak ada record baru | ditolak "Judul tiket minimal 5 karakter.", jumlah tiket tetap 15 | P4 | Lulus |
 | M06 | category_id tidak ada | gagal validasi | web: "Kategori yang dipilih tidak ditemukan."; Vue/API: 422 | P4, P9 | Lulus |
 | M07 | Update status valid | record yang sama berubah | #18 open → in_progress → resolved → open, ID tetap 18, jumlah tetap | P5 | Lulus |
 | M08 | Delete milik sendiri | record hilang | #16 terhapus (jumlah 16 → 15), detail #16 menjadi 404 | P5, P6 | Lulus |
-| M09 | Detail/edit/update/delete milik lain | semua ditolak | Alya ke #7 dan Bima ke #1: 403 untuk keempat aksi, data tidak berubah | P6, P10 (*) | Lulus |
+| M09 | Detail/edit/update/delete milik lain | semua ditolak | Alya ke #7 dan Bima ke #1: 403 untuk keempat aksi, data tidak berubah | P6, P10 | Lulus |
 | M10 | GET API tanpa login + Accept JSON | 401 JSON | 401 {"message":"Unauthenticated."} | P7 | Lulus |
 | M11 | GET API filter + login | hanya tiket milik session | status=open&priority=high → #23, #21, #6 (milik Alya); tiket high Bima tidak muncul | P7 | Lulus |
 | M12 | POST API invalid | 422 + errors | judul "abc" → 422 errors.title | P7 | Lulus |

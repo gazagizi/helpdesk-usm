@@ -122,7 +122,7 @@ Browser ──► routes/web.php ──► TicketController ──► Ticket (El
 | GET | `/tickets/{id}` | detail tiket |
 | GET/PUT | `/tickets/{id}/edit`, `/tickets/{id}` | form dan simpan perubahan |
 | DELETE | `/tickets/{id}` | hapus tiket |
-| GET | `/profil-pelapor` | profil pelapor (tugas pertemuan 1) |
+| GET | `/profil-pelapor` | profil pelapor |
 | GET | `/mvp` | panel Backbone (MVP) |
 | GET | `/mvvm` | panel Vue (MVVM) |
 | GET | `/api/tickets` | JSON daftar tiket, filter `q`, `status`, `priority`, 10 per halaman |

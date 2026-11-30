@@ -1,6 +1,5 @@
-// Uji Presenter MVP tanpa DOM (Pertemuan 8).
-// Cara pakai: login, buka http://127.0.0.1:8000/mvp, salin seluruh isi file ini ke Console DevTools.
-// Hasil yang diharapkan: tidak ada pesan "Assertion failed" di Console.
+// Uji presenter MVP tanpa DOM, dijalankan di Console halaman /mvp.
+// Jika semua assertion terpenuhi, tidak muncul pesan "Assertion failed".
 
 {
   const fakeView = {

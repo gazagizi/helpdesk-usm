@@ -8,7 +8,7 @@ use Tests\TestCase;
 class ExampleTest extends TestCase
 {
     /**
-     * Halaman awal "/" diarahkan ke daftar tiket (sejak pertemuan 1).
+     * Halaman awal "/" diarahkan ke daftar tiket.
      */
     public function test_home_redirects_to_ticket_list(): void
     {

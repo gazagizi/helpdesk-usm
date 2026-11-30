@@ -1,7 +1,7 @@
 'use strict';
 const csrf = document.querySelector('meta[name="csrf-token"]').content;
 
-// Pesan khusus saat session login berakhir (tambahan dari modul agar 401 tidak membingungkan).
+// Pesan saat session login berakhir (HTTP 401).
 const SESSION_EXPIRED = 'Sesi login berakhir, silakan masuk lagi.';
 
 Vue.createApp({

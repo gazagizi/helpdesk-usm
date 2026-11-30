@@ -95,7 +95,7 @@ class TicketFeatureTest extends TestCase
         $this->assertDatabaseCount('tickets', 1);
     }
 
-    // Tugas P10: detail tiket lewat API milik pengguna lain harus ditolak.
+    // Detail tiket lewat API milik pengguna lain harus ditolak.
     public function test_api_detail_of_other_users_ticket_is_forbidden(): void
     {
         $owner = User::factory()->create();
@@ -110,8 +110,8 @@ class TicketFeatureTest extends TestCase
             ->assertOk()->assertJsonPath('data.id', $ticket->id);
     }
 
-    // Tugas P10 (tambahan): pencarian judul ATAU deskripsi di API tidak boleh
-    // melewati batas pemilik. Mengunci perbaikan orWhere dalam closure (P7).
+    // Pencarian judul ATAU deskripsi di API tidak boleh melewati batas pemilik
+    // (kondisi orWhere harus dikelompokkan dalam closure).
     public function test_api_search_in_description_does_not_leak_other_users_ticket(): void
     {
         $owner = User::factory()->create();

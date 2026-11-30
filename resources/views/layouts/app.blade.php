@@ -6,7 +6,7 @@
   <meta name="csrf-token" content="{{ csrf_token() }}">
   <title>Helpdesk TI Kampus</title>
   <style>
-    /* Pengayaan tampilan: warna diambil dari logo USM, tanpa library/Vite. */
+    /* Warna mengikuti logo USM. */
     :root{
       --cokelat:#3B2A1A; --cokelat-2:#6B4E2E; --emas:#B8894A;
       --kuning:#F5D90A; --kuning-muda:#FFF7C2;
