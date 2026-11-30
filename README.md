@@ -89,6 +89,8 @@ Test memakai SQLite in-memory (diatur di `phpunit.xml`), sehingga database latih
 | api list does not leak other users ticket | API hanya berisi tiket milik sendiri |
 | api create and invalid input | API create 201, input tidak valid 422 |
 | owner can update then delete | pemilik bisa mengubah dan menghapus |
+| api detail of other users ticket is forbidden | detail API milik orang lain 403 |
+| api search in description does not leak other users ticket | pencarian judul/deskripsi tetap dibatasi pemilik |
 
 ## Arsitektur singkat
 
@@ -138,6 +140,7 @@ Kontrak lengkap endpoint JSON: [docs/api-kontrak-p07.md](docs/api-kontrak-p07.md
 ## Dokumen pendukung
 
 - [docs/matriks-otorisasi-p06.md](docs/matriks-otorisasi-p06.md) — matriks otorisasi dua pengguna
+- [docs/matriks-uji-manual-p10.md](docs/matriks-uji-manual-p10.md) — matriks uji manual M01–M16
 - [docs/fake-view-test-p08.js](docs/fake-view-test-p08.js) — uji presenter MVP tanpa DOM
 - [docs/perbandingan-mvp-mvvm-p09.md](docs/perbandingan-mvp-mvvm-p09.md) — perbandingan MVP dan MVVM
 - [docs/tampilan/](docs/tampilan/) — screenshot tampilan

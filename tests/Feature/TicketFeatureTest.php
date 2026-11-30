@@ -95,6 +95,46 @@ class TicketFeatureTest extends TestCase
         $this->assertDatabaseCount('tickets', 1);
     }
 
+    // Tugas P10: detail tiket lewat API milik pengguna lain harus ditolak.
+    public function test_api_detail_of_other_users_ticket_is_forbidden(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $ticket = $this->ticketFor($owner);
+
+        $this->actingAs($other)->getJson('/api/tickets/'.$ticket->id)
+            ->assertForbidden()
+            ->assertJsonMissing(['title' => $ticket->title]);
+
+        $this->actingAs($owner)->getJson('/api/tickets/'.$ticket->id)
+            ->assertOk()->assertJsonPath('data.id', $ticket->id);
+    }
+
+    // Tugas P10 (tambahan): pencarian judul ATAU deskripsi di API tidak boleh
+    // melewati batas pemilik. Mengunci perbaikan orWhere dalam closure (P7).
+    public function test_api_search_in_description_does_not_leak_other_users_ticket(): void
+    {
+        $owner = User::factory()->create();
+        $other = User::factory()->create();
+        $category = Category::firstOrCreate(['name' => 'Jaringan']);
+        $mine = $owner->tickets()->create([
+            'category_id' => $category->id, 'title' => 'Printer lab rusak',
+            'description' => 'Kertas sering macet di printer laboratorium.',
+            'priority' => 'low', 'status' => 'open',
+        ]);
+        $theirs = $other->tickets()->create([
+            'category_id' => $category->id, 'title' => 'Proyektor redup',
+            'description' => 'Lampu proyektor laboratorium sudah redup.',
+            'priority' => 'low', 'status' => 'open',
+        ]);
+
+        // Kata "laboratorium" hanya ada di deskripsi kedua tiket.
+        $this->actingAs($owner)->getJson('/api/tickets?q=laboratorium')
+            ->assertOk()->assertJsonCount(1, 'data')
+            ->assertJsonPath('data.0.id', $mine->id)
+            ->assertJsonMissing(['id' => $theirs->id]);
+    }
+
     public function test_owner_can_update_then_delete(): void
     {
         $owner = User::factory()->create();
