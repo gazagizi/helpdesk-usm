@@ -2,10 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Category;
-use App\Models\Ticket;
-use App\Models\User;
+use App\Models\{Ticket, Category};
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Gate;
 
 class TicketController extends Controller
 {
@@ -22,8 +21,9 @@ class TicketController extends Controller
         $q = trim($filters['q'] ?? '');
         $categoryId = $filters['category_id'] ?? null;
 
-        // Query dasar berisi filter yang sama untuk daftar dan ringkasan.
-        $filtered = Ticket::query()
+        // Query dasar dimulai dari tiket milik pengguna yang login (scope pemilik),
+        // lalu dipakai untuk daftar dan ringkasan.
+        $filtered = $request->user()->tickets()
             ->when($q !== '', fn ($query) =>
                 $query->where('title', 'like', '%'.$q.'%'))
             ->when($categoryId, fn ($query, $id) =>
@@ -34,7 +34,7 @@ class TicketController extends Controller
             ->orderByDesc('id') // urutan cadangan: banyak tiket seed punya created_at yang sama
             ->paginate(5)->withQueryString();
 
-        // Ringkasan per status dari seluruh hasil filter (satu query GROUP BY), bukan halaman aktif saja.
+        // Ringkasan per status dari seluruh hasil filter milik pengguna (satu query GROUP BY).
         $summary = (clone $filtered)
             ->selectRaw('status, COUNT(*) as total')
             ->groupBy('status')
@@ -92,13 +92,10 @@ class TicketController extends Controller
     public function store(Request $request)
     {
         $data = $request->validate($this->rules(), $this->messages());
-
-        // Jembatan sementara sebelum login (pertemuan 6): pemilik ditetapkan ke Alya.
-        $data['user_id'] = User::where('email', 'alya@example.test')
-            ->firstOrFail()->id;
         $data['status'] = 'open';
 
-        $ticket = Ticket::create($data);
+        // Pemilik diambil dari session, bukan dari input browser.
+        $ticket = $request->user()->tickets()->create($data);
 
         return redirect()->route('tickets.show', $ticket)
             ->with('success', 'Tiket berhasil dibuat.');
@@ -106,6 +103,7 @@ class TicketController extends Controller
 
     public function show(Ticket $ticket)
     {
+        Gate::authorize('manage-ticket', $ticket);
         $ticket->load('category');
 
         return view('tickets.show', compact('ticket'));
@@ -113,6 +111,7 @@ class TicketController extends Controller
 
     public function edit(Ticket $ticket)
     {
+        Gate::authorize('manage-ticket', $ticket);
         $categories = Category::orderBy('name')->get();
 
         return view('tickets.edit', compact('ticket', 'categories'));
@@ -120,8 +119,8 @@ class TicketController extends Controller
 
     public function update(Request $request, Ticket $ticket)
     {
-        $data = $request->validate($this->rules(true), $this->messages());
-        $ticket->update($data);
+        Gate::authorize('manage-ticket', $ticket);
+        $ticket->update($request->validate($this->rules(true), $this->messages()));
 
         return redirect()->route('tickets.show', $ticket)
             ->with('success', 'Tiket diperbarui.');
@@ -129,6 +128,7 @@ class TicketController extends Controller
 
     public function destroy(Ticket $ticket)
     {
+        Gate::authorize('manage-ticket', $ticket);
         $ticket->delete();
 
         return redirect()->route('tickets.index')
