@@ -18,6 +18,10 @@ Route::middleware('auth')->group(function () {
         ->name('pelapor.profil');
 
     Route::view('/mvp', 'mvp.index')->name('mvp.index');
+    Route::get('/mvvm', function () {
+        $categories = \App\Models\Category::select('id', 'name')->orderBy('name')->get();
+        return view('mvvm.index', compact('categories'));
+    })->name('mvvm.index');
 
     // Endpoint JSON berbasis session (bukan API token), memakai middleware web + auth.
     Route::prefix('api')->name('api.')->group(function () {
