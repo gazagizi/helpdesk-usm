@@ -29,7 +29,7 @@
     @endforeach
   </select>
 </label>
-<ul>
+<ul class="hint">
   <li><strong>low</strong>: tidak mendesak, bisa ditangani dalam beberapa hari.</li>
   <li><strong>medium</strong>: mengganggu, tapi masih ada cara lain untuk sementara.</li>
   <li><strong>high</strong>: menghambat kuliah atau praktikum, perlu segera ditangani.</li>

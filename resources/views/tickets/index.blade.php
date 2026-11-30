@@ -1,9 +1,23 @@
 @extends('layouts.app')
 @section('content')
-<h1>Daftar tiket</h1>
-<p><a href="{{ route('tickets.create') }}">Buat tiket</a></p>
-<form method="get" action="{{ route('tickets.index') }}">
-  <label>Cari judul <input name="q" value="{{ $q }}" maxlength="120"></label>
+<div class="page-head">
+  <div>
+    <h1>Daftar tiket</h1>
+    <p>Jumlah hasil: {{ $tickets->total() }} tiket &middot; Kategori terpilih: {{ $selectedCategory?->name ?? 'Semua kategori' }}</p>
+  </div>
+  <a class="btn btn-primary" href="{{ route('tickets.create') }}">+ Buat tiket</a>
+</div>
+
+<h2 class="section-title">Ringkasan status</h2>
+<p class="section-note">Dihitung dari seluruh hasil pencarian dan filter, bukan hanya baris di halaman ini.</p>
+<section class="summary" aria-label="Ringkasan status">
+  @foreach(\App\Models\Ticket::STATUS_LABELS as $status => $label)
+  <div class="stat stat-{{ $status }}"><b>{{ $summary[$status] ?? 0 }}</b><span class="badge badge-{{ $status }}">{{ $label }}</span></div>
+  @endforeach
+</section>
+
+<form method="get" action="{{ route('tickets.index') }}" class="card filters">
+  <label>Cari judul <input name="q" value="{{ $q }}" maxlength="120" placeholder="contoh: wi-fi, proyektor"></label>
   <label>Kategori
     <select name="category_id">
       <option value="">Semua kategori</option>
@@ -16,32 +30,34 @@
   </label>
   <button>Terapkan</button>
 </form>
-<p>Kategori terpilih: {{ $selectedCategory?->name ?? 'Semua kategori' }}</p>
-<h2>Ringkasan status</h2>
-<p>Dihitung dari seluruh hasil pencarian dan filter, bukan hanya baris di halaman ini.</p>
-<ul>
-  @foreach(\App\Models\Ticket::STATUS_LABELS as $status => $label)
-  <li><span class="badge badge-{{ $status }}">{{ $label }}</span> {{ $summary[$status] ?? 0 }} tiket</li>
-  @endforeach
-</ul>
-<table>
-<thead><tr><th>Judul</th><th>Kategori</th><th>Prioritas</th><th>Status</th></tr></thead>
-<tbody>
+
+<section class="tickets" aria-label="Daftar tiket">
 @forelse($tickets as $ticket)
-<tr>
-  <td><a href="{{ route('tickets.show', $ticket) }}">{{ $ticket->title }}</a></td>
-  <td>{{ $ticket->category->name }}</td>
-  <td>{{ $ticket->priority }}</td><td>@include('tickets._status-badge')</td>
-</tr>
+  <a class="ticket" href="{{ route('tickets.show', $ticket) }}">
+    <div class="stub"><small>TIKET</small><b>#{{ $ticket->id }}</b></div>
+    <div class="ticket-body">
+      <h3>{{ $ticket->title }}</h3>
+      <div class="meta"><span>{{ $ticket->category->name }}</span><span>dibuat {{ $ticket->created_at->format('d M Y') }}</span></div>
+    </div>
+    <div class="ticket-side">
+      @include('tickets._status-badge')
+      <span class="prio prio-{{ $ticket->priority }}">{{ $ticket->priority }}</span>
+    </div>
+  </a>
 @empty
-<tr><td colspan="4">Belum ada tiket yang sesuai.</td></tr>
+  <p class="empty">Belum ada tiket yang sesuai.</p>
 @endforelse
-</tbody></table>
-<p>Jumlah hasil: {{ $tickets->total() }}</p>
-@if($tickets->previousPageUrl())
-<a href="{{ $tickets->previousPageUrl() }}">Sebelumnya</a>
-@endif
-@if($tickets->nextPageUrl())
-<a href="{{ $tickets->nextPageUrl() }}">Berikutnya</a>
-@endif
+</section>
+
+<div class="pager">
+  <span>Halaman {{ $tickets->currentPage() }} dari {{ $tickets->lastPage() }}</span>
+  <div>
+    @if($tickets->previousPageUrl())
+    <a class="btn" href="{{ $tickets->previousPageUrl() }}">&larr; Sebelumnya</a>
+    @endif
+    @if($tickets->nextPageUrl())
+    <a class="btn" href="{{ $tickets->nextPageUrl() }}">Berikutnya &rarr;</a>
+    @endif
+  </div>
+</div>
 @endsection

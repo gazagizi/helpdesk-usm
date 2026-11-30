@@ -1,18 +1,19 @@
-<!doctype html>
-<html lang="id">
-<head><meta charset="utf-8"><title>Profil Pelapor</title></head>
-<body>
+@extends('layouts.app')
+@section('content')
+<div class="card form-card">
   <h1>Profil pelapor</h1>
-  <p>Nama: {{ $pelapor['nama'] }}</p>
-  <p>Program studi: {{ $pelapor['prodi'] }}</p>
+  <dl class="detail">
+    <div><dt>Nama</dt><dd>{{ $pelapor['nama'] }}</dd></div>
+    <div><dt>Program studi</dt><dd>{{ $pelapor['prodi'] }}</dd></div>
+  </dl>
 
   <h2>Jenis masalah TI yang pernah dilaporkan</h2>
-  <ul>
+  <ul class="panel-list">
     @foreach ($masalah as $item)
       <li>{{ $item }}</li>
     @endforeach
   </ul>
 
-  <p><a href="{{ route('tickets.index') }}">Lihat daftar tiket</a></p>
-</body>
-</html>
+  <div class="actions"><a class="btn" href="{{ route('tickets.index') }}">Lihat daftar tiket</a></div>
+</div>
+@endsection
