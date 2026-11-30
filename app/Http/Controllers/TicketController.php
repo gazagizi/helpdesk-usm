@@ -45,14 +45,25 @@ class TicketController extends Controller
         return view('tickets.create', compact('ticket', 'categories'));
     }
 
-    public function store(Request $request)
+    private function rules(bool $updating = false): array
     {
-        $data = $request->validate([
+        $rules = [
             'category_id' => ['required', 'integer', 'exists:categories,id'],
             'title' => ['required', 'string', 'min:5', 'max:120'],
             'description' => ['required', 'string', 'min:10', 'max:2000'],
             'priority' => ['required', 'in:low,medium,high'],
-        ], [
+        ];
+
+        if ($updating) {
+            $rules['status'] = ['required', 'in:open,in_progress,resolved'];
+        }
+
+        return $rules;
+    }
+
+    private function messages(): array
+    {
+        return [
             'title.required' => 'Judul tiket wajib diisi.',
             'title.min' => 'Judul tiket minimal :min karakter.',
             'title.max' => 'Judul tiket maksimal :max karakter.',
@@ -64,7 +75,14 @@ class TicketController extends Controller
             'description.max' => 'Deskripsi maksimal :max karakter.',
             'priority.required' => 'Prioritas wajib dipilih.',
             'priority.in' => 'Prioritas hanya boleh low, medium, atau high.',
-        ]);
+            'status.required' => 'Status wajib dipilih.',
+            'status.in' => 'Status hanya boleh open, in_progress, atau resolved.',
+        ];
+    }
+
+    public function store(Request $request)
+    {
+        $data = $request->validate($this->rules(), $this->messages());
 
         // Jembatan sementara sebelum login (pertemuan 6): pemilik ditetapkan ke Alya.
         $data['user_id'] = User::where('email', 'alya@example.test')
@@ -82,5 +100,29 @@ class TicketController extends Controller
         $ticket->load('category');
 
         return view('tickets.show', compact('ticket'));
+    }
+
+    public function edit(Ticket $ticket)
+    {
+        $categories = Category::orderBy('name')->get();
+
+        return view('tickets.edit', compact('ticket', 'categories'));
+    }
+
+    public function update(Request $request, Ticket $ticket)
+    {
+        $data = $request->validate($this->rules(true), $this->messages());
+        $ticket->update($data);
+
+        return redirect()->route('tickets.show', $ticket)
+            ->with('success', 'Tiket diperbarui.');
+    }
+
+    public function destroy(Ticket $ticket)
+    {
+        $ticket->delete();
+
+        return redirect()->route('tickets.index')
+            ->with('success', 'Tiket dihapus.');
     }
 }
