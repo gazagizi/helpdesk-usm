@@ -1,7 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\{TicketController, AuthController, PelaporController};
+use App\Http\Controllers\{TicketController, TicketApiController, AuthController, PelaporController};
 
 Route::get('/', fn () => redirect()->route('tickets.index'));
 
@@ -16,6 +16,13 @@ Route::middleware('auth')->group(function () {
     Route::resource('tickets', TicketController::class);
     Route::get('/profil-pelapor', [PelaporController::class, 'profil'])
         ->name('pelapor.profil');
+
+    // Endpoint JSON berbasis session (bukan API token), memakai middleware web + auth.
+    Route::prefix('api')->name('api.')->group(function () {
+        Route::get('/tickets', [TicketApiController::class, 'index'])->name('tickets.index');
+        Route::post('/tickets', [TicketApiController::class, 'store'])->name('tickets.store');
+        Route::get('/tickets/{ticket}', [TicketApiController::class, 'show'])->name('tickets.show');
+    });
 });
 
 // Halaman bukti instalasi (tetap publik, tidak berisi data pengguna aplikasi).

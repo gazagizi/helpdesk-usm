@@ -2,12 +2,15 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\Concerns\ValidatesTickets;
 use App\Models\{Ticket, Category};
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
 
 class TicketController extends Controller
 {
+    use ValidatesTickets;
+
     public function index(Request $request)
     {
         $filters = $request->validate([
@@ -52,41 +55,6 @@ class TicketController extends Controller
         $categories = Category::orderBy('name')->get();
 
         return view('tickets.create', compact('ticket', 'categories'));
-    }
-
-    private function rules(bool $updating = false): array
-    {
-        $rules = [
-            'category_id' => ['required', 'integer', 'exists:categories,id'],
-            'title' => ['required', 'string', 'min:5', 'max:120'],
-            'description' => ['required', 'string', 'min:10', 'max:2000'],
-            'priority' => ['required', 'in:low,medium,high'],
-        ];
-
-        if ($updating) {
-            $rules['status'] = ['required', 'in:open,in_progress,resolved'];
-        }
-
-        return $rules;
-    }
-
-    private function messages(): array
-    {
-        return [
-            'title.required' => 'Judul tiket wajib diisi.',
-            'title.min' => 'Judul tiket minimal :min karakter.',
-            'title.max' => 'Judul tiket maksimal :max karakter.',
-            'category_id.required' => 'Kategori wajib dipilih.',
-            'category_id.integer' => 'Kategori yang dipilih tidak valid.',
-            'category_id.exists' => 'Kategori yang dipilih tidak ditemukan.',
-            'description.required' => 'Deskripsi masalah wajib diisi.',
-            'description.min' => 'Deskripsi minimal :min karakter agar masalah jelas.',
-            'description.max' => 'Deskripsi maksimal :max karakter.',
-            'priority.required' => 'Prioritas wajib dipilih.',
-            'priority.in' => 'Prioritas hanya boleh low, medium, atau high.',
-            'status.required' => 'Status wajib dipilih.',
-            'status.in' => 'Status hanya boleh open, in_progress, atau resolved.',
-        ];
     }
 
     public function store(Request $request)
