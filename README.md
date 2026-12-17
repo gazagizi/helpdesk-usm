@@ -71,7 +71,7 @@ Akun berikut dibuat oleh seeder dan **hanya untuk latihan di komputer lokal**. J
 
 Seeder membuat 3 kategori dan 12 tiket (6 milik Alya, 6 milik Bima).
 
-## Demo online (Render)
+## Demo online (Render / Back4app)
 
 Aplikasi juga di-deploy ke [Render](https://render.com) memakai `Dockerfile` (PHP 8.4 + Apache, document root ke `public/`) dan blueprint `render.yaml`.
 
@@ -81,6 +81,8 @@ Aplikasi juga di-deploy ke [Render](https://render.com) memakai `Dockerfile` (PH
 - Paket gratis Render: server tidur bila 15 menit tidak dibuka, dan saat dibuka lagi perlu menunggu sekitar 1 menit. Disk tidak permanen, jadi **data kembali ke data seed setiap server menyala ulang**.
 
 Environment yang diisi manual di Render: `APP_KEY` (hasil `php artisan key:generate --show`), `DEMO_PASSWORD`, dan `APP_URL` (alamat `https://...onrender.com`).
+
+Dockerfile yang sama juga bisa dipakai di Back4app Containers (port 80, tanpa variabel `PORT`) dengan environment yang sama.
 
 ## Menjalankan test
 

@@ -26,8 +26,8 @@ php artisan config:cache
 php artisan view:cache
 chown -R www-data:www-data storage bootstrap/cache database
 
-# Render memberi nomor port lewat variabel PORT (default 10000).
-PORT="${PORT:-10000}"
+# Render memberi nomor port lewat variabel PORT; hosting lain (Back4app) memakai port 80 dari EXPOSE.
+PORT="${PORT:-80}"
 sed -i "s/Listen 80/Listen ${PORT}/" /etc/apache2/ports.conf
 sed -i "s/:80>/:${PORT}>/" /etc/apache2/sites-available/000-default.conf
 

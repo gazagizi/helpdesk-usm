@@ -27,4 +27,9 @@ RUN composer dump-autoload --no-dev --optimize \
     && chown -R www-data:www-data storage bootstrap/cache database \
     && chmod +x docker/start.sh
 
+# Batasi proses Apache agar muat di RAM kecil (paket gratis 256-512 MB).
+RUN printf '<IfModule mpm_prefork_module>\n  StartServers 2\n  MinSpareServers 1\n  MaxSpareServers 3\n  MaxRequestWorkers 6\n</IfModule>\n' > /etc/apache2/conf-available/low-memory.conf \
+    && a2enconf low-memory
+
+EXPOSE 80
 CMD ["docker/start.sh"]
