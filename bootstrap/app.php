@@ -11,7 +11,9 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // Di Render, HTTPS diterima oleh proxy lalu diteruskan ke aplikasi lewat HTTP.
+        // Header X-Forwarded-* dipercaya agar URL dan cookie tetap memakai https.
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

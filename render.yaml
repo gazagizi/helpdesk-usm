@@ -1,0 +1,29 @@
+# Blueprint Render untuk demo online (paket gratis).
+services:
+  - type: web
+    name: helpdesk-usm
+    runtime: docker
+    plan: free
+    healthCheckPath: /up
+    envVars:
+      - key: APP_NAME
+        value: Helpdesk TI Kampus
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: DB_CONNECTION
+        value: sqlite
+      - key: SESSION_SECURE_COOKIE
+        value: "true"
+      # Diisi manual di dashboard Render (rahasia, tidak masuk GitHub).
+      - key: APP_KEY
+        sync: false
+      - key: DEMO_PASSWORD
+        sync: false
+      - key: APP_URL
+        sync: false

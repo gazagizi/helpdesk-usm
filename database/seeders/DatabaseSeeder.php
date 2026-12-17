@@ -10,13 +10,16 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        // Lokal tetap Latihan-123!; di server online diganti lewat env DEMO_PASSWORD.
+        $password = Hash::make(config('app.demo_password'));
+
         $alya = User::updateOrCreate(
             ['email' => 'alya@example.test'],
-            ['name' => 'Alya Demo', 'password' => Hash::make('Latihan-123!')]
+            ['name' => 'Alya Demo', 'password' => $password]
         );
         $bima = User::updateOrCreate(
             ['email' => 'bima@example.test'],
-            ['name' => 'Bima Demo', 'password' => Hash::make('Latihan-123!')]
+            ['name' => 'Bima Demo', 'password' => $password]
         );
 
         foreach (['Jaringan', 'Perangkat', 'Akun'] as $name) {

@@ -41,6 +41,9 @@ return [
 
     'debug' => (bool) env('APP_DEBUG', false),
 
+    // Password akun demo (Alya/Bima) untuk seeder. Server online wajib mengisi DEMO_PASSWORD.
+    'demo_password' => env('DEMO_PASSWORD', 'Latihan-123!'),
+
     /*
     |--------------------------------------------------------------------------
     | Application URL
